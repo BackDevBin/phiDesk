@@ -2,3 +2,9 @@
   font-family: "Roboto Condensed", sans-serif;
   
 }
+
+a {
+  display: flex;
+  align-items: center;
+
+}
