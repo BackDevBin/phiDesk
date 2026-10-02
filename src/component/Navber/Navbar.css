@@ -1,48 +1,86 @@
-.nav-font {
-  font-family: "Roboto Condensed", sans-serif;
-  
-}
+/* =========================================
+   NAVBAR
+========================================= */
 
 .navbar {
   background-color: #00283a;
   padding: 8px 32px;
+
   display: flex;
   justify-content: space-around;
   align-items: center;
-  /* font-family: inherit; */
+
+  position: relative;
+  z-index: 1000;
 }
+
+
+/* =========================================
+   LOGO
+========================================= */
 
 .navbar-logo img {
   width: 112px;
   display: block;
 }
 
+
+/* =========================================
+   NAVIGATION ITEMS
+========================================= */
+
 .navbar-items {
   display: flex;
+  align-items: center;
   gap: 40px;
+
   color: #d1d5db;
+
   font-size: 12px;
   font-weight: 300;
 }
+
+
+/* =========================================
+   NAV LINK
+========================================= */
 
 .nav-link {
   display: flex;
   align-items: center;
   gap: 4px;
+
   color: #d1d5db;
   text-decoration: none;
+
   letter-spacing: 0.2em;
+
+  background: none;
+  border: none;
+
+  cursor: pointer;
+
+  font-family: inherit;
+  font-size: inherit;
 }
 
 .nav-link:hover {
   color: #ffffff;
 }
 
-/* Dropdown */
+
+/* =========================================
+   NAV DROPDOWN
+========================================= */
 
 .nav-dropdown {
   position: relative;
 }
+
+
+/* =========================================
+   CHEVRON
+========================================= */
 
 .chevron-icon {
   transition: transform 0.2s ease;
@@ -52,62 +90,100 @@
   transform: rotate(180deg);
 }
 
+
+/* =========================================
+   DESKTOP DROPDOWN
+========================================= */
+
 .dropdown-menu {
   position: absolute;
+
   top: 100%;
   left: var(--dropdown-left, 0px);
 
   width: 560px;
+
   padding: 20px;
   margin-top: 25px;
 
-  background-color: #fff;
+  background-color: #ffffff;
+
   border: 1px solid #f3f4f6;
   border-radius: 8px;
+
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
 
   display: none;
+
   z-index: 100;
 }
 
-/* Invisible bridge */
+
+/* =========================================
+   INVISIBLE BRIDGE
+========================================= */
+
 .nav-dropdown::after {
   content: "";
+
   position: absolute;
+
   top: 100%;
   left: -40px;
+
   width: 560px;
   height: 25px;
 }
 
-.nav-dropdown:hover .dropdown-menu {
+
+/* =========================================
+   DESKTOP HOVER
+========================================= */
+
+.nav-dropdown:hover .desktop-dropdown {
   display: flex;
   gap: 10px;
 }
 
-.menu-item a{
+
+/* =========================================
+   DROPDOWN MENU TEXT
+========================================= */
+
+.menu-item a {
   font-size: 14px;
   color: #141414;
   font-weight: 400;
+
+  text-decoration: none;
 }
 
-.menu-item p{
+.menu-item p {
   color: #313030;
-  
 }
 
-/* Button */
+
+/* =========================================
+   START BUTTON
+========================================= */
 
 .start-button {
   border: none;
   border-radius: 999px;
+
   background-color: #4ade80;
+
   padding: 8px 20px;
+
   color: #ffffff;
+
   font-size: 13px;
   font-weight: 600;
+
   letter-spacing: 0.1em;
+
   cursor: pointer;
+
   transition: background-color 0.2s ease;
 }
 
@@ -115,3 +191,285 @@
   background-color: #22c55e;
 }
 
+
+/* =========================================
+   MOBILE START BUTTON
+========================================= */
+
+.start-container {
+  display: none;
+}
+
+
+/* =========================================
+   MOBILE MENU BUTTON
+========================================= */
+
+.mobile-menu-btn {
+  display: none;
+}
+
+.mobile-menu-btn button {
+  background: none;
+  border: none;
+
+  color: white;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =========================================
+   MOBILE DROPDOWN BUTTON
+   Hidden on desktop
+========================================= */
+
+.mobile-dropdown-btn {
+  display: none;
+}
+
+
+/* =========================================
+   MOBILE SUBMENU
+   Hidden on desktop
+========================================= */
+
+.mobile-submenu {
+  display: none;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  /* -----------------------------------------
+     NAVBAR
+  ----------------------------------------- */
+
+  .navbar {
+    position: relative;
+
+    padding: 12px 20px;
+
+    justify-content: space-between;
+    align-items: flex-start;
+
+    flex-wrap: wrap;
+  }
+
+
+  /* -----------------------------------------
+     LOGO
+  ----------------------------------------- */
+
+  .navbar-logo img {
+    width: 100px;
+  }
+
+
+  /* -----------------------------------------
+     HAMBURGER
+  ----------------------------------------- */
+
+  .mobile-menu-btn {
+    display: block;
+  }
+
+
+  /* -----------------------------------------
+     DESKTOP START BUTTON HIDE
+  ----------------------------------------- */
+
+  .navbar-action {
+    display: none;
+  }
+
+
+  /* -----------------------------------------
+     NAVIGATION
+  ----------------------------------------- */
+
+  .navbar-items {
+    display: none;
+
+    width: 100%;
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 0;
+
+    margin-top: 15px;
+
+    padding: 10px 0;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+
+  /* -----------------------------------------
+     OPEN MOBILE MENU
+  ----------------------------------------- */
+
+  .navbar-items.mobile-open {
+    display: flex;
+
+    min-height: calc(100vh - 70px);
+  }
+
+
+  /* -----------------------------------------
+     NAV LINKS
+  ----------------------------------------- */
+
+  .nav-link {
+    width: 100%;
+
+    padding: 14px 5px;
+
+    font-size: 13px;
+
+    box-sizing: border-box;
+  }
+
+
+  /* -----------------------------------------
+     DESKTOP LINK HIDE
+  ----------------------------------------- */
+
+  .desktop-nav-link {
+    display: none;
+  }
+
+
+  /* -----------------------------------------
+     MOBILE DROPDOWN BUTTON SHOW
+  ----------------------------------------- */
+
+  .mobile-dropdown-btn {
+    display: flex;
+
+    justify-content: space-between;
+
+    text-align: left;
+  }
+
+
+  /* -----------------------------------------
+     NAV DROPDOWN
+  ----------------------------------------- */
+
+  .nav-dropdown {
+    width: 100%;
+  }
+
+
+  /* -----------------------------------------
+     DESKTOP DROPDOWN HIDE
+  ----------------------------------------- */
+
+  .desktop-dropdown {
+    display: none !important;
+  }
+
+
+  /* -----------------------------------------
+     REMOVE DESKTOP BRIDGE
+  ----------------------------------------- */
+
+  .nav-dropdown::after {
+    display: none;
+  }
+
+
+  /* -----------------------------------------
+     MOBILE SUBMENU
+  ----------------------------------------- */
+
+  .mobile-submenu {
+    display: none;
+
+    width: 100%;
+
+    padding: 0 0 5px 20px;
+
+    box-sizing: border-box;
+  }
+
+
+  /* -----------------------------------------
+     OPEN MOBILE SUBMENU
+  ----------------------------------------- */
+
+  .mobile-submenu.show {
+    display: flex;
+
+    flex-direction: column;
+  }
+
+
+  /* -----------------------------------------
+     MOBILE SUBMENU ITEMS
+  ----------------------------------------- */
+
+  .mobile-submenu a {
+    display: block;
+
+    padding: 11px 5px;
+
+    color: #d1d5db;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 400;
+
+    letter-spacing: 0.05em;
+
+    transition: color 0.2s ease;
+  }
+
+  .mobile-submenu a:hover {
+    color: #ffffff;
+  }
+
+
+  /* -----------------------------------------
+     MOBILE CHEVRON
+  ----------------------------------------- */
+
+  .mobile-chevron-open {
+    transform: rotate(180deg);
+  }
+
+
+  /* -----------------------------------------
+     MOBILE START BUTTON
+  ----------------------------------------- */
+
+  .start-container {
+    display: block;
+
+    width: 100%;
+
+    margin-top: 15px;
+
+    padding: 0 5px;
+
+    box-sizing: border-box;
+  }
+
+  .start-container .start-button {
+    width: 100%;
+
+    padding: 12px 20px;
+  }
+
+}

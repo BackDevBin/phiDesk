@@ -7,9 +7,8 @@ function App() {
     <>
       <Navbar></Navbar>
 
-      <h3>Tishan</h3>
-
-      <ServiceItem></ServiceItem>
+      <h3 className="m-10">Tishan</h3>
+      {/* <ServiceItem></ServiceItem> */}
     </>
   );
 }
