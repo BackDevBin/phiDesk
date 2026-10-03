@@ -1,3 +1,7 @@
+/* =========================================================
+   HERO
+========================================================= */
+
 .hero {
   position: relative;
   min-height: 650px;
@@ -6,9 +10,10 @@
   isolation: isolate;
 }
 
-/* ========================================
+
+/* =========================================================
    BACKGROUND
-======================================== */
+========================================================= */
 
 .hero-bg {
   position: absolute;
@@ -26,11 +31,6 @@
   background-size: cover;
   background-position: center;
 
-  /*
-    This creates the diagonal bottom edge.
-    Left = 100%
-    Right = 55%
-  */
   clip-path: polygon(
     0 0,
     100% 0,
@@ -42,9 +42,9 @@
 }
 
 
-/* ========================================
-   CONTAINER
-======================================== */
+/* =========================================================
+   HERO CONTAINER
+========================================================= */
 
 .hero-container {
   width: min(1200px, calc(100% - 80px));
@@ -60,21 +60,25 @@
 }
 
 
-/* ========================================
+/* =========================================================
    LEFT CONTENT
-======================================== */
+========================================================= */
 
 .hero-content {
-  padding-top: 145px;
   width: 48%;
+  padding-top: 145px;
 }
 
 .hero-content h1 {
   margin: 0;
 
-  font-family: Georgia, "Times New Roman", serif;
+  font-family:
+    Georgia,
+    "Times New Roman",
+    serif;
 
   font-size: clamp(48px, 5vw, 64px);
+
   line-height: 1.08;
   font-weight: 500;
 
@@ -91,9 +95,9 @@
 }
 
 
-/* ========================================
+/* =========================================================
    BUTTON
-======================================== */
+========================================================= */
 
 .hero-btn {
   display: inline-flex;
@@ -112,7 +116,8 @@
 
   text-decoration: none;
 
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.12);
 
   transition:
     transform 0.25s ease,
@@ -130,9 +135,9 @@
 }
 
 
-/* ========================================
+/* =========================================================
    RIGHT VISUAL
-======================================== */
+========================================================= */
 
 .hero-visual {
   position: relative;
@@ -142,9 +147,9 @@
 }
 
 
-/* ========================================
+/* =========================================================
    PERSON
-======================================== */
+========================================================= */
 
 .person-wrapper {
   position: absolute;
@@ -154,6 +159,8 @@
 
   width: 330px;
   height: 330px;
+
+  z-index: 1;
 }
 
 .person-circle {
@@ -180,11 +187,213 @@
 }
 
 
+/* =========================================================
+   COMMON VISUAL POSITION
+   Post + Notifications same position
+========================================================= */
+
+.visual-item {
+  position: absolute;
+
+  top: 140px;
+  left: 100px;
+
+  width: 300px;
+
+  z-index: 10;
+
+  pointer-events: none;
+}
+
+.visual-post {
+  position: absolute;
+
+  top: 110px;
+  left: 115px;
+
+  width: 300px;
+
+  z-index: 10;
+
+  pointer-events: none;
+}
 
 
-/* ========================================
-   NOTIFICATIONS
-======================================== */
+/* =========================================================
+   POST CARD
+========================================================= */
+
+.post-card {
+  width: 280px;
+  max-width: 280px;
+
+  background: #ffffff;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.14);
+
+  /*
+    12 second loop
+  */
+
+  opacity: 0;
+  visibility: hidden;
+
+  animation:
+    postCardLoop
+    12s
+    ease-in-out
+    infinite;
+}
+
+
+/* =========================================================
+   POST HEADER
+========================================================= */
+
+.post-header {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 16px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  flex-shrink: 0;
+}
+
+.post-header h3 {
+  margin: 0;
+
+  color: #111827;
+
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.post-header p {
+  margin: 4px 0 0;
+
+  color: #9ca3af;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   POST CONTENT
+========================================================= */
+
+.post-content {
+  margin: 0;
+
+  padding: 0 16px 16px;
+
+  color: #374151;
+
+  font-size: 14px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   POST IMAGE
+========================================================= */
+
+.post-image {
+  display: block;
+
+  width: 100%;
+  height: 190px;
+
+  object-fit: cover;
+}
+
+
+/* =========================================================
+   POST CARD ANIMATION
+=========================================================
+
+   0%  - 45%   hidden
+   45% - 51%   comes from bottom
+   51% - 88%   stays
+   88% - 100%  disappears
+========================================================= */
+
+@keyframes postCardLoop {
+
+  /* Hidden */
+  0% {
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(60px);
+  }
+
+  44% {
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(60px);
+  }
+
+
+  /* Start appearing */
+  48% {
+    opacity: 0;
+    visibility: visible;
+
+    transform: translateY(60px);
+  }
+
+  54% {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+  }
+
+
+  /* Stay */
+  87% {
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateY(0);
+  }
+
+
+  /* Disappear upward */
+  100% {
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(-50px);
+  }
+}
+
+
+/* =========================================================
+   NOTIFICATIONS CONTAINER
+========================================================= */
 
 .notifications {
   position: absolute;
@@ -194,13 +403,31 @@
 
   width: 300px;
 
+  z-index: 10;
+
   display: flex;
   flex-direction: column;
 
   gap: 10px;
 
-  z-index: 5;
+  /*
+    IMPORTANT:
+
+    Parent controls the final
+    disappearance of ALL notifications.
+  */
+
+  animation:
+    notificationsLoop
+    12s
+    ease-in-out
+    infinite;
 }
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
 
 .notification {
   width: 300px;
@@ -210,7 +437,8 @@
 
   border-radius: 12px;
 
-  background: rgba(238, 247, 249, 0.91);
+  background:
+    rgba(238, 247, 249, 0.93);
 
   color: #12384d;
 
@@ -221,39 +449,21 @@
 
   box-sizing: border-box;
 
+  /*
+    IMPORTANT:
+
+    No animation-delay.
+
+    Each notification uses a
+    different animation keyframe.
+  */
+
   opacity: 0;
+
   transform: translateY(60px);
-
-  animation: notificationUp 0.7s ease-out forwards;
 }
 
-
-/* One by one delay */
-.notification:nth-child(1) {
-  animation-delay: 0.15s;
-}
-
-.notification:nth-child(2) {
-  animation-delay: 0.35s;
-}
-
-.notification:nth-child(3) {
-  animation-delay: 0.55s;
-}
-
-
-/* Animation */
-@keyframes notificationUp {
-  from {
-    opacity: 0;
-    transform: translateY(60px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+/* notification style */
 
 .notification-header {
   display: flex;
@@ -304,9 +514,273 @@
 }
 
 
-/* ========================================
+/* =========================================================
+   NOTIFICATION 1
+========================================================= */
+
+.notification:nth-child(1) {
+  animation:
+    notificationOne
+    12s
+    ease-in-out
+    infinite;
+}
+
+
+/* =========================================================
+   NOTIFICATION 2
+========================================================= */
+
+.notification:nth-child(2) {
+  animation:
+    notificationTwo
+    12s
+    ease-in-out
+    infinite;
+}
+
+
+/* =========================================================
+   NOTIFICATION 3
+========================================================= */
+
+.notification:nth-child(3) {
+  animation:
+    notificationThree
+    12s
+    ease-in-out
+    infinite;
+}
+
+
+/* =========================================================
+   NOTIFICATION 1 ANIMATION
+========================================================= */
+
+@keyframes notificationOne {
+
+  /* Start below */
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+  /* Come up */
+  5% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+  11% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+
+  /* Stay */
+  11% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  45% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+
+  /* IMPORTANT:
+     Do NOT disappear individually.
+     Parent will hide all together.
+  */
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   NOTIFICATION 2 ANIMATION
+========================================================= */
+
+@keyframes notificationTwo {
+
+  /* Hidden */
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+  12% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+
+  /* Come up */
+  18% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+
+  /* Stay */
+  45% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+
+  /* Remain */
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   NOTIFICATION 3 ANIMATION
+========================================================= */
+
+@keyframes notificationThree {
+
+  /* Hidden */
+  0% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+  25% {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+
+  /* Come up */
+  31% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+
+  /* Stay */
+  45% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+
+  /* Remain */
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   NOTIFICATIONS CONTAINER ANIMATION
+=========================================================
+
+   This is the ONLY thing that makes
+   all 3 notifications disappear.
+
+   Therefore:
+
+   Notification 1
+   Notification 2
+   Notification 3
+
+   will all disappear together.
+========================================================= */
+
+@keyframes notificationsLoop {
+
+  /* -----------------------------------
+     Notifications visible
+  ----------------------------------- */
+
+  0% {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+  }
+
+
+  /* -----------------------------------
+     Stay longer
+  ----------------------------------- */
+
+  40% {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+  }
+
+
+  /* -----------------------------------
+     Start moving up
+  ----------------------------------- */
+
+  45% {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+  }
+
+
+  /* -----------------------------------
+     ALL THREE disappear together
+  ----------------------------------- */
+
+  51% {
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(-50px);
+  }
+
+
+  /* -----------------------------------
+     Stay hidden
+  ----------------------------------- */
+
+  100% {
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(-50px);
+  }
+}
+
+
+/* =========================================================
+   PERFORMANCE
+========================================================= */
+
+.post-card,
+.notifications,
+.notification {
+  will-change:
+    transform,
+    opacity;
+}
+
+
+/* =========================================================
    TABLET
-======================================== */
+========================================================= */
 
 @media (max-width: 900px) {
 
@@ -315,16 +789,18 @@
   }
 
   .hero-bg {
-    clip-path: polygon(
-      0 0,
-      100% 0,
-      100% 62%,
-      0 100%
-    );
+    clip-path:
+      polygon(
+        0 0,
+        100% 0,
+        100% 62%,
+        0 100%
+      );
   }
 
   .hero-container {
-    width: calc(100% - 50px);
+    width:
+      calc(100% - 50px);
   }
 
   .hero-content {
@@ -335,6 +811,9 @@
     font-size: 48px;
   }
 
+
+  /* Person */
+
   .person-wrapper {
     width: 270px;
     height: 270px;
@@ -343,10 +822,31 @@
     top: 190px;
   }
 
-  .notifications {
-    left: -20px;
-    top: 160px;
 
+  /* Same position */
+
+  .visual-item {
+    top: 160px;
+    left: -20px;
+
+    width: 260px;
+  }
+
+   .visual-post{
+
+    top: 160px;
+    left: -20px;
+
+    width: 260px;
+
+  }
+
+  .post-card {
+    width: 260px;
+    max-width: 260px;
+  }
+
+  .notifications {
     width: 260px;
   }
 
@@ -356,9 +856,9 @@
 }
 
 
-/* ========================================
+/* =========================================================
    MOBILE
-======================================== */
+========================================================= */
 
 @media (max-width: 700px) {
 
@@ -367,22 +867,28 @@
   }
 
   .hero-bg {
-    clip-path: polygon(
-      0 0,
-      100% 0,
-      100% 72%,
-      0 100%
-    );
+    clip-path:
+      polygon(
+        0 0,
+        100% 0,
+        100% 72%,
+        0 100%
+      );
   }
 
   .hero-container {
-    width: calc(100% - 40px);
+    width:
+      calc(100% - 40px);
 
     display: block;
   }
 
+
+  /* Content */
+
   .hero-content {
     width: 100%;
+
     padding-top: 80px;
   }
 
@@ -397,12 +903,19 @@
     margin-bottom: 25px;
   }
 
+
+  /* Visual */
+
   .hero-visual {
     width: 100%;
+
     height: 330px;
 
     margin-top: 35px;
   }
+
+
+  /* Person */
 
   .person-wrapper {
     width: 220px;
@@ -412,17 +925,50 @@
     top: 45px;
   }
 
+
+  /* Same position */
+
+  .visual-item {
+    top: 20px;
+    left: 0;
+
+    width: 200px;
+  }
+
+  .visual-post{
+
+    top: 10px;
+    left: 0;
+
+    width: 200px;
+    height: 240px;
+
+  }
+
+
+  /* Post */
+
+  .post-card {
+    width: 200px;
+    max-width: 200px;
+  }
+
+  .post-image {
+    height: 140px;
+  }
+
+
+  /* Notifications */
+
   .notifications {
     width: 200px;
-
-    left: 0;
-    top: 20px;
 
     gap: 7px;
   }
 
   .notification {
     width: 200px;
+
     min-height: 68px;
 
     padding: 10px 12px;
@@ -439,8 +985,7 @@
   .notification-icon {
     width: 17px;
     height: 17px;
+
     font-size: 10px;
   }
-
-
 }

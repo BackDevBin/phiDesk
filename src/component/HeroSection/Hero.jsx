@@ -43,8 +43,34 @@ function Hero() {
 
         {/* Right Visual */}
         <div className="hero-visual">
+          {/* Post Card */}
+          <div className="post-card visual-post">
+            <div className="post-header">
+              <img
+                className="avatar"
+                src="https://i.pravatar.cc/100?img=12"
+                alt="John Doe"
+              />
+
+              <div>
+                <h3>John Doe</h3>
+                <p>2 hours ago</p>
+              </div>
+            </div>
+
+            <p className="post-content">
+              This is a simple post card with some content.
+            </p>
+
+            <img
+              className="post-image"
+              src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee"
+              alt="Post"
+            />
+          </div>
+
           {/* Notification Cards */}
-          <div className="notifications">
+          <div className="notifications visual-item">
             {notifications.map((item, index) => (
               <div className="notification" key={index}>
                 <div className="notification-header">
