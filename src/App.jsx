@@ -1,14 +1,17 @@
 import "./App.css";
+import Hero from "./component/HeroSection/Hero";
 import Navbar from "./component/Navber/Navbar";
-import ServiceItem from "./component/Navber/NavItem/ServiceItem";
 
 function App() {
   return (
     <>
       <Navbar></Navbar>
+      <Hero></Hero>
 
-      <h3 className="m-10">Tishan</h3>
-      {/* <ServiceItem></ServiceItem> */}
+      {/* Other sections */}
+      {/* <section style={{ minHeight: "500px" }}>
+        Content goes here...
+      </section> */}
     </>
   );
 }

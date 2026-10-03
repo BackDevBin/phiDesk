@@ -1,0 +1,446 @@
+.hero {
+  position: relative;
+  min-height: 650px;
+  overflow: hidden;
+  color: #fff;
+  isolation: isolate;
+}
+
+/* ========================================
+   BACKGROUND
+======================================== */
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      110deg,
+      rgba(25, 165, 163, 0.92) 0%,
+      rgba(16, 157, 166, 0.86) 38%,
+      rgba(0, 99, 151, 0.88) 100%
+    ),
+    var(--hero-bg);
+
+  background-size: cover;
+  background-position: center;
+
+  /*
+    This creates the diagonal bottom edge.
+    Left = 100%
+    Right = 55%
+  */
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 56%,
+    0 100%
+  );
+
+  z-index: -1;
+}
+
+
+/* ========================================
+   CONTAINER
+======================================== */
+
+.hero-container {
+  width: min(1200px, calc(100% - 80px));
+  min-height: 650px;
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  position: relative;
+}
+
+
+/* ========================================
+   LEFT CONTENT
+======================================== */
+
+.hero-content {
+  padding-top: 145px;
+  width: 48%;
+}
+
+.hero-content h1 {
+  margin: 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: clamp(48px, 5vw, 64px);
+  line-height: 1.08;
+  font-weight: 500;
+
+  letter-spacing: -1.5px;
+}
+
+.hero-content p {
+  margin: 28px 0 36px;
+
+  font-size: 17px;
+  line-height: 1.6;
+
+  font-weight: 500;
+}
+
+
+/* ========================================
+   BUTTON
+======================================== */
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 15px 22px;
+
+  background: #0ee47d;
+  color: #fff;
+
+  border-radius: 30px;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.hero-btn span {
+  font-size: 25px;
+  line-height: 12px;
+}
+
+.hero-btn:hover {
+  background: #08d873;
+  transform: translateY(-2px);
+}
+
+
+/* ========================================
+   RIGHT VISUAL
+======================================== */
+
+.hero-visual {
+  position: relative;
+
+  width: 52%;
+  height: 580px;
+}
+
+
+/* ========================================
+   PERSON
+======================================== */
+
+.person-wrapper {
+  position: absolute;
+
+  right: 0;
+  top: 165px;
+
+  width: 330px;
+  height: 330px;
+}
+
+.person-circle {
+  width: 100%;
+  height: 100%;
+
+  border-radius: 50%;
+
+  overflow: hidden;
+
+  background: #15d979;
+
+  position: relative;
+}
+
+.person-circle img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  display: block;
+}
+
+
+
+
+/* ========================================
+   NOTIFICATIONS
+======================================== */
+
+.notifications {
+  position: absolute;
+
+  top: 150px;
+  left: 100px;
+
+  width: 300px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  z-index: 5;
+}
+
+.notification {
+  width: 300px;
+  min-height: 84px;
+
+  padding: 13px 18px;
+
+  border-radius: 12px;
+
+  background: rgba(238, 247, 249, 0.91);
+
+  color: #12384d;
+
+  box-shadow:
+    0 8px 30px rgba(0, 0, 0, 0.08);
+
+  backdrop-filter: blur(5px);
+
+  box-sizing: border-box;
+
+  opacity: 0;
+  transform: translateY(60px);
+
+  animation: notificationUp 0.7s ease-out forwards;
+}
+
+
+/* One by one delay */
+.notification:nth-child(1) {
+  animation-delay: 0.15s;
+}
+
+.notification:nth-child(2) {
+  animation-delay: 0.35s;
+}
+
+.notification:nth-child(3) {
+  animation-delay: 0.55s;
+}
+
+
+/* Animation */
+@keyframes notificationUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notification-header {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  margin-bottom: 7px;
+}
+
+.notification-header strong {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.notification-header > span {
+  margin-left: auto;
+
+  color: #9ca9ad;
+
+  font-size: 10px;
+}
+
+.notification-icon {
+  width: 20px;
+  height: 20px;
+
+  border-radius: 5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #0bd77b;
+
+  color: #fff;
+
+  font-size: 13px;
+}
+
+.notification p {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.5;
+
+  color: #60757d;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+  .hero {
+    min-height: 620px;
+  }
+
+  .hero-bg {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 62%,
+      0 100%
+    );
+  }
+
+  .hero-container {
+    width: calc(100% - 50px);
+  }
+
+  .hero-content {
+    padding-top: 120px;
+  }
+
+  .hero-content h1 {
+    font-size: 48px;
+  }
+
+  .person-wrapper {
+    width: 270px;
+    height: 270px;
+
+    right: -20px;
+    top: 190px;
+  }
+
+  .notifications {
+    left: -20px;
+    top: 160px;
+
+    width: 260px;
+  }
+
+  .notification {
+    width: 260px;
+  }
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+
+  .hero {
+    min-height: 700px;
+  }
+
+  .hero-bg {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 72%,
+      0 100%
+    );
+  }
+
+  .hero-container {
+    width: calc(100% - 40px);
+
+    display: block;
+  }
+
+  .hero-content {
+    width: 100%;
+    padding-top: 80px;
+  }
+
+  .hero-content h1 {
+    font-size: 42px;
+  }
+
+  .hero-content p {
+    font-size: 15px;
+
+    margin-top: 20px;
+    margin-bottom: 25px;
+  }
+
+  .hero-visual {
+    width: 100%;
+    height: 330px;
+
+    margin-top: 35px;
+  }
+
+  .person-wrapper {
+    width: 220px;
+    height: 220px;
+
+    right: 0;
+    top: 45px;
+  }
+
+  .notifications {
+    width: 200px;
+
+    left: 0;
+    top: 20px;
+
+    gap: 7px;
+  }
+
+  .notification {
+    width: 200px;
+    min-height: 68px;
+
+    padding: 10px 12px;
+  }
+
+  .notification p {
+    font-size: 10px;
+  }
+
+  .notification-header strong {
+    font-size: 10px;
+  }
+
+  .notification-icon {
+    width: 17px;
+    height: 17px;
+    font-size: 10px;
+  }
+
+
+}
