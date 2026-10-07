@@ -170,8 +170,8 @@ function Navbar() {
               "--dropdown-left": "-180px",
             }}
           >
-            <div className="flex gap-4 bg-gray-100 rounded-lg items-center p-3 w-full">
-              <div className="bg-red-400 rounded-lg p-2 w-8 h-8 text-white">
+            <div className="icon-container flex gap-4 bg-gray-100 rounded-lg items-center p-3 w-full">
+              <div className="icon-bg bg-red-400 rounded-lg p-2 w-8 h-8 text-white">
                 <LuBriefcaseBusiness size={18} />
               </div>
 
@@ -180,8 +180,8 @@ function Navbar() {
               </div>
             </div>
 
-            <div className="flex gap-4 bg-gray-100 rounded-lg items-center p-3 w-full">
-              <div className="bg-red-400 rounded-lg p-2 w-8 h-8 text-white">
+            <div className="icon-container flex gap-4 bg-gray-100 rounded-lg items-center p-3 w-full">
+              <div className="icon-bg bg-red-400 rounded-lg p-2 w-8 h-8 text-white">
                 <LuBriefcaseBusiness size={18} />
               </div>
 
@@ -190,8 +190,8 @@ function Navbar() {
               </div>
             </div>
 
-            <div className="flex gap-4 bg-gray-100 rounded-lg items-center p-3 w-full">
-              <div className="bg-red-400 rounded-lg p-2 w-8 h-8 text-white">
+            <div className="icon-container flex gap-4 bg-gray-100 rounded-lg items-center p-3 w-full">
+              <div className="icon-bg bg-red-400 rounded-lg p-2 w-8 h-8 text-white">
                 <LuBriefcaseBusiness size={18} />
               </div>
 
