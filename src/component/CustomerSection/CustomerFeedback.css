@@ -84,3 +84,87 @@
     font-style: italic;
  
 }
+
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 768px) {
+  .customer-container {
+    height: 400px;
+    margin: 40px 0;
+  }
+
+  .customer-img_one img,
+  .customer-img-shadow img {
+    height: 120px;
+  }
+
+  .review-wrapper {
+    height: 400px;
+    padding: 25px;
+  }
+
+  .review-item {
+    max-width: 600px;
+  }
+
+  .review-item h1 {
+    font-size: 26px;
+    line-height: 1.35;
+  }
+}
+
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 480px) {
+  .customer-container {
+    height: 450px;
+    margin: 30px 0;
+  }
+
+  .customer-img_one img,
+  .customer-img-shadow img {
+    height: 80px;
+  }
+
+  .review-wrapper {
+    height: 450px;
+    padding: 20px;
+  }
+
+  .review-item {
+    max-width: 100%;
+  }
+
+  .review-item h1 {
+    font-size: 21px;
+    line-height: 1.45;
+    text-align: center;
+    margin-bottom: 25px;
+  }
+
+  .review-user {
+    justify-content: center;
+    gap: 10px;
+    padding: 5px;
+  }
+
+  .review-user img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .review-user h4 {
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+
+  .review-user span {
+    font-size: 12px;
+  }
+}

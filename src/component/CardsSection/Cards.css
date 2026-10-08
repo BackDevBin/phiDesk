@@ -107,3 +107,95 @@
 
 }
 
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 768px) {
+  .card-container {
+    gap: 16px;
+    padding: 0 20px;
+  }
+
+  .card {
+    max-width: 340px;
+  }
+
+  .card-content {
+    padding: 26px;
+  }
+
+  .card h3 {
+    font-size: 19px;
+  }
+
+  .card p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .card svg {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 16px;
+  }
+}
+
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 480px) {
+  .card-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 0 15px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .card-content {
+    padding: 22px;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+
+  .card-gradient-bar {
+    height: 8px;
+  }
+
+  .card svg {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 14px;
+  }
+
+  .card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .card p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .button-shape {
+    width: 100%;
+    padding: 10px 14px;
+  }
+
+  .button-shape svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
