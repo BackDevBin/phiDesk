@@ -1,5 +1,6 @@
 import React from "react";
 import "./Cards.css";
+
 import {
   LuUser,
   LuBriefcase,
@@ -40,16 +41,19 @@ function Cards() {
 
         return (
           <div className="card" key={card.id}>
-            <div className="icon-bg">
-              <Icon />
-            </div>
+            <div className="card-gradient-bar"></div>
+            <div className="card-content">
+              <div className="icon-bg">
+                <Icon />
+              </div>
 
-            <h3>{card.title}</h3>
+              <h3>{card.title}</h3>
 
-            <p>{card.description}</p>
+              <p>{card.description}</p>
 
-            <div className="button-shape">
-              {card.buttonText} <LuArrowRight />{" "}
+              <div className="button-shape">
+                {card.buttonText} <LuArrowRight />{" "}
+              </div>
             </div>
           </div>
         );
