@@ -3,10 +3,9 @@ import "./Cards.css";
 
 import {
   LuUser,
-  LuBriefcase,
   LuHeadphones,
-  LuCalendar,
   LuArrowRight,
+  LuBriefcaseBusiness,
 } from "react-icons/lu";
 
 function Cards() {
@@ -20,7 +19,7 @@ function Cards() {
     },
     {
       id: 2,
-      icon: LuBriefcase,
+      icon: LuBriefcaseBusiness,
       title: "Administrative Support",
       description: "Keep your business organized and running smoothly.",
       buttonText: "Explore Administrative Support",
@@ -43,7 +42,7 @@ function Cards() {
           <div className="card" key={card.id}>
             <div className="card-gradient-bar"></div>
             <div className="card-content">
-              <div className="icon-bg">
+              <div className="icon-bg ">
                 <Icon />
               </div>
 
