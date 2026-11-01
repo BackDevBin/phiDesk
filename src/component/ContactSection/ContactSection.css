@@ -1,0 +1,155 @@
+
+.contact-section {
+  width: 100%;
+  background: #fff;
+  padding: 65px 20px 40px;
+}
+
+.contact-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.contact-heading h2 {
+  color: #002d42;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.contact-form-card {
+  background: #3995f5;
+  border-radius: 16px;
+  padding: 25px 32px 20px;
+  color: #fff;
+  min-height: 238px;
+  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.22);
+}
+
+.form-title {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.form-title h3 {
+  font-size: 14px;
+  margin: 0 0 3px;
+  font-weight: 700;
+}
+
+.form-title p {
+  font-size: 10px;
+  margin: 0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.form-group input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.8);
+  outline: none;
+  color: #fff;
+  padding: 5px 2px;
+  font-size: 13px;
+}
+
+.form-group input:focus {
+  border-bottom: 2px solid #fff;
+}
+
+.email-group {
+  margin-top: 25px;
+}
+
+.form-disclaimer {
+  font-size: 9px;
+  line-height: 1.4;
+  margin: 18px 0 22px;
+  max-width: 100%;
+}
+
+.form-submit {
+  text-align: center;
+}
+
+.form-submit button {
+  border: none;
+  background: #00d88a;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 0 3px 3px rgba(0,0,0,0.2);
+}
+
+.form-submit button:hover {
+  background: #00bd78;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 45px 20px;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .contact-heading h2 {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .contact-form-card {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-form-card {
+    padding: 24px 18px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .email-group {
+    margin-top: 20px;
+  }
+
+  .form-disclaimer {
+    font-size: 9px;
+  }
+}
