@@ -1,59 +1,28 @@
-.card-container{
-    display: flex;
-    gap: 20px;
-    justify-content: center;
+
+/* =========================
+   CARD CONTAINER
+========================= */
+
+.card-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  
 }
+
+/* =========================
+   CARD
+========================= */
+
 .card {
   width: 100%;
   max-width: 380px;
-  background: #ffffff;
+  background: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 16px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
-
   transition: all 0.3s ease;
   cursor: pointer;
-}
-
-.card-gradient-bar{
-  width: 100%;
-  height: 10px;
-  background-color: blueviolet;
-  border-radius: 16px 16px 0 0;
-
-  background: linear-gradient(
-    -45deg,
-    #12d678,
-    #055c8a,
-    #2cea88,
-    #02293d
-  );
-
-  background-size: 400% 400%;
-
-  animation: moving-gradient 15s ease infinite;
-}
-
-/* Gradient Animation */
-@keyframes moving-gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-
-.card-content{
-
-   padding: 32px;
-
 }
 
 .card:hover {
@@ -61,16 +30,56 @@
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
 }
 
-.card svg {
-  width: 50px;
-  height: 50px;
-  margin-bottom: 20px;
-  color: #1236d6;
+/* =========================
+   GRADIENT BAR
+========================= */
 
+.card-gradient-bar {
+  width: 100%;
+  height: 10px;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(
+    -45deg,
+    #12d678,
+    #0059B9,
+    #2cea88,
+    #02293D
+  );
+  background-size: 400% 400%;
+  animation: moving-gradient 15s ease infinite;
 }
 
+@keyframes moving-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
 
+/* =========================
+   CARD CONTENT
+========================= */
 
+.card-content {
+  padding: 32px;
+}
+
+/* CARD IMAGE ICON */
+
+.icon-bg img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 20px;
+}
+
+/* CARD TITLE */
 
 .card h3 {
   font-size: 20px;
@@ -79,6 +88,8 @@
   color: #111827;
 }
 
+/* CARD DESCRIPTION */
+
 .card p {
   font-size: 16px;
   line-height: 1.7;
@@ -86,10 +97,13 @@
   margin: 0 0 24px;
 }
 
+/* =========================
+   BUTTON
+========================= */
+
 .button-shape {
-  border: none;
   background: #16a34a;
-  color: white;
+  color: #fff;
   padding: 10px 15px;
   border-radius: 10px;
   font-size: 14px;
@@ -105,20 +119,19 @@
 .button-shape svg {
   width: 20px;
   height: 20px;
-  color: #ffffff;
-  margin-bottom: 0px;
-  
-
+  flex-shrink: 0;
+  color: #fff;
 }
 
 /* =========================
-   Tablet
+   TABLET
 ========================= */
 
 @media (max-width: 768px) {
   .card-container {
     gap: 16px;
     padding: 0 20px;
+    
   }
 
   .card {
@@ -129,6 +142,12 @@
     padding: 26px;
   }
 
+  .icon-bg img {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 16px;
+  }
+
   .card h3 {
     font-size: 19px;
   }
@@ -137,17 +156,10 @@
     font-size: 15px;
     line-height: 1.6;
   }
-
-  .card svg {
-    width: 45px;
-    height: 45px;
-    margin-bottom: 16px;
-  }
 }
 
-
 /* =========================
-   Mobile
+   MOBILE
 ========================= */
 
 @media (max-width: 480px) {
@@ -156,10 +168,10 @@
     align-items: center;
     gap: 20px;
     padding: 0 15px;
+   
   }
 
   .card {
-    width: 100%;
     max-width: 100%;
   }
 
@@ -175,7 +187,7 @@
     height: 8px;
   }
 
-  .card svg {
+  .icon-bg img {
     width: 42px;
     height: 42px;
     margin-bottom: 14px;
@@ -198,8 +210,7 @@
   }
 
   .button-shape svg {
-    width: 26px;
-    height: 26px;
+    width: 20px;
+    height: 20px;
   }
 }
-

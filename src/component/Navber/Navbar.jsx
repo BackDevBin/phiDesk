@@ -6,6 +6,10 @@ import {
   LuMenu,
   LuX,
 } from "react-icons/lu";
+import logo from "../../assets/phidesk_logo.svg";
+import { BsClipboardData } from "react-icons/bs";
+import { CgWebsite } from "react-icons/cg";
+
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -26,10 +30,10 @@ function Navbar() {
           LOGO
       ========================== */}
       <div className="navbar-logo">
-        <img
-          src="https://belaysolutions.com/hubfs/Belay%20Brand/Primary-Logo-Positive.png"
-          alt="Belay"
-        />
+        <a href="/"><img
+          src={logo}
+          alt="phidesk"
+        /></a>
       </div>
 
       {/* =========================
@@ -49,16 +53,29 @@ function Navbar() {
       </div>
 
       {/* =========================
-          NAVIGATION
+          NAVIGATION Link
       ========================== */}
       <div className={`navbar-items ${isOpen ? "mobile-open" : ""}`}>
+
+        {/* =========================
+            HOME
+        ========================== */}
+
+         <div className="nav-dropdown">
+          <a href="/" className="nav-link" onClick={closeMobileMenu}>
+            <span>HOME</span>
+          </a>
+        </div>
+
+
         {/* =========================
             SERVICES
         ========================== */}
         <div className="nav-dropdown">
-          {/* Desktop Link / Mobile Button */}
+          {/* Desktop Link */}
           <a href="/services" className="nav-link desktop-nav-link">
             <span>SERVICES</span>
+
             <LuChevronDown className="chevron-icon" size={18} />
           </a>
 
@@ -84,36 +101,49 @@ function Navbar() {
           <div
             className="dropdown-menu desktop-dropdown"
             style={{
-              "--dropdown-left": "-40px",
+              "--dropdown-left": "-180px",
             }}
           >
-            <div className="flex gap-2 hover:bg-gray-200 rounded-lg p-4">
-              <div className="bg-green-600 rounded-lg p-2 w-10 h-10 text-white">
-                <LuBriefcaseBusiness size={22} />
+            <div className="icon-container flex gap-4 bg-gray-100 rounded-lg items-center p-3 w-full">
+              <div className="icon-bg bg-red-400 rounded-lg p-2 w-8 h-8 text-white">
+                <LuBriefcaseBusiness size={18} />
               </div>
 
               <div className="menu-item">
-                <a href="/services/assistant">Assistant Solution</a>
-
-                <p className="max-w-56 text-gray-700">
-                  Your Personal Assistant keeps life running
-                </p>
+                <a href="/healthcare">Virtual Assistant</a>
               </div>
             </div>
 
-            <div className="flex gap-2 hover:bg-gray-200 rounded-lg p-4">
-              <div className="bg-green-600 rounded-lg p-2 w-10 h-10 text-white">
-                <LuBriefcaseBusiness size={22} />
+            <div className="icon-container flex gap-4 bg-gray-100 rounded-lg items-center p-3 w-full">
+              <div className="icon-bg bg-red-400 rounded-lg p-2 w-8 h-8 text-white">
+                <BsClipboardData size={18}/>
               </div>
 
               <div className="menu-item">
-                <a href="/services/financial">Financial Solution</a>
-
-                <p className="max-w-56 text-gray-600">
-                  Your Personal Assistant keeps life running
-                </p>
+                <a href="/legal">Data and Leads</a>
               </div>
             </div>
+
+            <div className="icon-container flex gap-4 bg-gray-100 rounded-lg items-center p-3 w-full">
+              <div className="icon-bg bg-red-400 rounded-lg p-2 w-8 h-8 text-white">
+                <CgWebsite size={18} />
+              </div>
+
+              <div className="menu-item">
+                <a href="/construction">Web Design</a>
+              </div>
+            </div>
+
+            <div className="icon-container flex gap-4 bg-gray-100 rounded-lg items-center p-3 w-full">
+              <div className="icon-bg bg-red-400 rounded-lg p-2 w-8 h-8 text-white">
+                <CgWebsite size={18} />
+              </div>
+
+              <div className="menu-item">
+                <a href="/construction">AI Automation</a>
+              </div>
+            </div>
+
           </div>
 
           {/* =========================
@@ -124,121 +154,43 @@ function Navbar() {
               activeDropdown === "services" ? "show" : ""
             }`}
           >
-            <a href="/services/assistant" onClick={closeMobileMenu}>
-              Assistant Solution
+            <a href="/services" onClick={closeMobileMenu}>
+              Virtual Assistant
             </a>
 
-            <a href="/services/financial" onClick={closeMobileMenu}>
-              Financial Solution
-            </a>
-          </div>
-        </div>
-
-        {/* =========================
-            INDUSTRIES
-        ========================== */}
-        <div className="nav-dropdown">
-          {/* Desktop Link */}
-          <a href="/industries" className="nav-link desktop-nav-link">
-            <span>INDUSTRIES</span>
-
-            <LuChevronDown className="chevron-icon" size={18} />
-          </a>
-
-          {/* Mobile Trigger */}
-          <button
-            type="button"
-            className="nav-link mobile-dropdown-btn"
-            onClick={() => toggleMobileDropdown("industries")}
-          >
-            <span>INDUSTRIES</span>
-
-            <LuChevronDown
-              className={`chevron-icon ${
-                activeDropdown === "industries" ? "mobile-chevron-open" : ""
-              }`}
-              size={18}
-            />
-          </button>
-
-          {/* =========================
-              DESKTOP DROPDOWN
-          ========================== */}
-          <div
-            className="dropdown-menu desktop-dropdown"
-            style={{
-              "--dropdown-left": "-180px",
-            }}
-          >
-            <div className="icon-container flex gap-4 bg-gray-100 rounded-lg items-center p-3 w-full">
-              <div className="icon-bg bg-red-400 rounded-lg p-2 w-8 h-8 text-white">
-                <LuBriefcaseBusiness size={18} />
-              </div>
-
-              <div className="menu-item">
-                <a href="/industries/healthcare">Healthcare</a>
-              </div>
-            </div>
-
-            <div className="icon-container flex gap-4 bg-gray-100 rounded-lg items-center p-3 w-full">
-              <div className="icon-bg bg-red-400 rounded-lg p-2 w-8 h-8 text-white">
-                <LuBriefcaseBusiness size={18} />
-              </div>
-
-              <div className="menu-item">
-                <a href="/industries/legal">Legal</a>
-              </div>
-            </div>
-
-            <div className="icon-container flex gap-4 bg-gray-100 rounded-lg items-center p-3 w-full">
-              <div className="icon-bg bg-red-400 rounded-lg p-2 w-8 h-8 text-white">
-                <LuBriefcaseBusiness size={18} />
-              </div>
-
-              <div className="menu-item">
-                <a href="/industries/construction">Construction</a>
-              </div>
-            </div>
-          </div>
-
-          {/* =========================
-              MOBILE SUBMENU
-          ========================== */}
-          <div
-            className={`mobile-submenu ${
-              activeDropdown === "industries" ? "show" : ""
-            }`}
-          >
-            <a href="/industries/healthcare" onClick={closeMobileMenu}>
-              Healthcare
+            <a href="/services" onClick={closeMobileMenu}>
+              Data and Leads
             </a>
 
-            <a href="/industries/legal" onClick={closeMobileMenu}>
-              Legal
+            <a href="/services" onClick={closeMobileMenu}>
+              Web Design
             </a>
 
-            <a href="/industries/construction" onClick={closeMobileMenu}>
-              Construction
+            <a href="/services" onClick={closeMobileMenu}>
+              AI Automation
             </a>
           </div>
         </div>
 
-        {/* =========================
-            RESOURCES
-        ========================== */}
-        <div className="nav-dropdown">
-          <a href="/resources" className="nav-link" onClick={closeMobileMenu}>
-            <span>RESOURCES</span>
 
-            <LuChevronDown className="chevron-icon" size={18} />
+        {/* =========================
+            ABOUT
+        ========================== */}
+
+         <div className="nav-dropdown">
+          <a href="/about" className="nav-link" onClick={closeMobileMenu}>
+            <span>ABOUT</span>
           </a>
         </div>
 
+    
+       
+
         {/* =========================
-            JOBS
+            CONTACT
         ========================== */}
-        <a href="/jobs" className="nav-link" onClick={closeMobileMenu}>
-          JOBS
+        <a href="#contact" className="nav-link" onClick={closeMobileMenu}>
+          CONTACT
         </a>
 
         {/* =========================

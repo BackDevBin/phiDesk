@@ -1,0 +1,23 @@
+
+.main-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  margin-bottom: 80px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .main-sections {
+    gap: 50px;
+    margin-bottom: 50px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .main-sections {
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+}

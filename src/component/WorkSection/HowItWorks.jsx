@@ -1,41 +1,47 @@
+
 import React from "react";
-import {
-  Lightbulb,
-  UserRoundCheck,
-  Handshake,
-  Settings,
-  RefreshCw,
-} from "lucide-react";
 import "./HowItWorks.css";
+
+import light from "../../assets/lightbulb-setting.png";
+import rocket from "../../assets/rocket-hand.png";
+import audit from "../../assets/audit.png";
+import business_icon from "../../assets/business-deal.png";
+import people from "../../assets/people-network-partner.png";
 
 const steps = [
   {
-    icon: Lightbulb,
-    title: "We get to know your world.",
-    description: "Not just tasks — your style, your tools, your goals.",
+    id: 1,
+    icon: light,
+    title: "We understand your needs.",
+    description: "Share your tasks, your tools, and your goals.",
   },
   {
-    icon: UserRoundCheck,
+    id: 2,
+    icon: audit,
     title: "We identify your solution.",
     description:
-      "Marketing? Admin? Accounting? All three? We match with purpose, not algorithms.",
+      "Data, admin, or web work. We match the work to what you need.",
   },
   {
-    icon: Handshake,
-    title: "You meet your team.",
+    id: 3,
+    icon: business_icon,
+    title: "You meet your specialist.",
     description:
-      "Pre-vetted. U.S.-based. Briefed on your systems. Ready to hit the ground running.",
+      "You’ll know who is working for you. They learn your tools before they start.",
   },
   {
-    icon: Settings,
-    title: "We streamline onboarding.",
+    id: 4,
+    icon: rocket,
+    title: "We launch onboarding.",
     description:
-      "Proven process at your fingertips to ensure nothing falls through the cracks.",
+      "We set up everything in clear steps so nothing gets missed.",
   },
   {
-    icon: RefreshCw,
-    title: "We stay close.",
-    description: "Ongoing support. Easy adjustments. Regular check-ins.",
+    id: 5,
+    icon: people,
+    title: "We stay connected.",
+    description:
+      "We send updates and check in often. If you need changes, just tell us.",
   },
 ];
 
@@ -46,21 +52,17 @@ const HowItWorks = () => {
         <h2 className="how-heading">Here's How It Works:</h2>
 
         <div className="how-grid">
-          {steps.map((step, index) => {
-            const Icon = step.icon;
-
-            return (
-              <div className="how-card" key={index}>
-                <div className="how-icon">
-                  <Icon size={50} strokeWidth={2.5} />
-                </div>
-
-                <h3>{step.title}</h3>
-
-                <p>{step.description}</p>
+          {steps.map((step) => (
+            <div className="how-card" key={step.id}>
+              <div className="how-icon">
+                <img src={step.icon} alt={step.title} />
               </div>
-            );
-          })}
+
+              <h3>{step.title}</h3>
+
+              <p>{step.description}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

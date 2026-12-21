@@ -1,20 +1,21 @@
 import React from "react";
 import "./Hero.css";
-import heroBg from "../../assets/hero-bg.png";
+import heroBg from "../../assets/hero_shadow.jpg";
 import personImage from "../../assets/person.png";
+import { LuChevronRight } from "react-icons/lu";
 
 const notifications = [
   {
-    title: "Executive Assistant",
-    text: "Updated board deck is in your inbox. I summarized page 6 for you.",
+    title: "Virtual Assistant",
+    text: "Database updated. Records cleaned, verified, and organized.",
   },
   {
-    title: "Executive Assistant",
-    text: "Your flight's rebooked. Luggage still en route.",
+    title: "Digital Marketing",
+    text: "Campaign launched. Performance report is ready for review.",
   },
   {
-    title: "Executive Assistant",
-    text: "Dinner reservation at 7:30. Flowers delivered to wife.",
+    title: "Customer Support",
+    text: "Customer requests resolved. Follow-ups have been scheduled.",
   },
 ];
 
@@ -28,16 +29,16 @@ function Hero() {
         {/* Left Content */}
         <div className="hero-content">
           <h1>
-            Right Hire.
+            Outsource Tasks.
             <br />
-            Right Now.
+            Keep Growth.
           </h1>
 
-          <p>U.S. based partners who help you stay ahead.</p>
+          <p>We handle the repetitive, detail-heavy tasks so you can focus on scaling your business.</p>
 
           <a href="#hire" className="hero-btn">
-            Find Your Right Hire
-            <span>›</span>
+            Hire Your Team
+            <span><LuChevronRight /></span>
           </a>
         </div>
 
@@ -53,13 +54,13 @@ function Hero() {
               />
 
               <div>
-                <h3>John Doe</h3>
+                <h3>Tishan</h3>
                 <p>2 hours ago</p>
               </div>
             </div>
 
             <p className="post-content">
-              This is a simple post card with some content.
+              Website redesign completed, ready for review.
             </p>
 
             <img

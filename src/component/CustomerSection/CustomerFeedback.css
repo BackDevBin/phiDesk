@@ -2,8 +2,8 @@
     position: relative;
     height: 400px;
     width: 100%;
-    background-color: #12d678;
-    margin: 50px 0;
+    background: rgba(27, 137, 255, 0.8);
+    /* margin: 50px 0; */
     
 }
 
@@ -93,7 +93,7 @@
 @media (max-width: 768px) {
   .customer-container {
     height: 400px;
-    margin: 40px 0;
+   
   }
 
   .customer-img_one img,
@@ -124,7 +124,7 @@
 @media (max-width: 480px) {
   .customer-container {
     height: 450px;
-    margin: 30px 0;
+    /* margin: 30px 0; */
   }
 
   .customer-img_one img,

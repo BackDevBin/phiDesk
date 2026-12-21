@@ -1,6 +1,7 @@
 import React from "react";
 
 import "./Footer.css";
+import logo from "../../assets/phidesk_logo.svg";
 
 const Footer = () => {
   return (
@@ -8,23 +9,24 @@ const Footer = () => {
       <div className="footer-main">
         <div className="footer-container">
           <div className="footer-about">
+            <div className="footer-logo"> <img src={logo} alt="phidesk" /> </div>
             <h2>Outsource Tasks. Keep Growth.</h2>
-            <p>Virtual Assistants. Data and Leads. Web Design.</p>
-            <p>Made with ♡ from the Phi team.</p>
+            <p>We handle the repetitive, detail-heavy tasks so you can focus on scaling your business. Made with love from the phiDESK team.</p>
+            
           </div>
 
           <div className="footer-links">
-            <a href="#get-started">Get Started</a>
             <a href="#virtual-assistants">Virtual Assistants</a>
             <a href="#data-leads">Data and Leads</a>
             <a href="#web-design">Web Design</a>
+            <a href="#get-started">AI Automation</a>
           </div>
 
           <div className="footer-links">
             <a href="#blog">Read Our Blog</a>
-            <a href="#team">Our PhiDesk Team</a>
-            <a href="#company">Our Company</a>
-            <a href="#jobs">Jobs</a>
+            <a href="/about">Our PhiDesk Team</a>
+            <a href="/about">Our Company</a>
+            <a href="#career">Career</a>
           </div>
         </div>
       </div>
@@ -32,8 +34,11 @@ const Footer = () => {
       <div className="footer-bottom">
         <div className="footer-bottom-container">
           <p>
-            ©2025 PhiDesk. Privacy | Terms & Conditions | Diversity & Inclusion
-          </p>
+  © 2026 phiDESK.{" "}
+  <a href="/privacy-policy">Privacy</a> | {" "}
+  <a href="/terms-and-conditions"> Terms & Conditions </a> | {" "}
+  <a href="/diversity-inclusion"> Diversity & Inclusion</a>
+</p>
 
           <div className="footer-socials">
             <a href="#linkedin" aria-label="LinkedIn">
