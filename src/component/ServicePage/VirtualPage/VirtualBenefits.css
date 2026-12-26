@@ -1,0 +1,150 @@
+
+/* Main Section */
+.benefits-section {
+  width: 100%;
+  padding: 40px 4.5%;
+  background-color: #ffffff;
+  box-sizing: border-box;
+}
+
+/* Section Heading */
+.benefits-heading {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 400;
+  color: #111111;
+  margin: 0 0 18px;
+  line-height: 1.4;
+}
+
+/* Cards Container */
+.benefits-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+/* Individual Card */
+.benefit-card {
+  width: 100%;
+  min-height: 525px;
+  padding: 20px 25px 15px;
+
+  border: 1px solid #69a5ff;
+  border-radius: 25px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+  box-sizing: border-box;
+
+  transition: all 0.3s ease;
+}
+
+/* Card Hover */
+.benefit-card:hover {
+  border-color: #0066cc;
+  box-shadow: 0 5px 20px rgba(0, 102, 204, 0.08);
+}
+
+/* Image */
+.benefit-icon {
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.benefit-icon img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Card Title */
+.benefit-card h3 {
+  font-size: 21px;
+  font-weight: 600;
+  color: #111111;
+
+  margin: 0 0 25px;
+}
+
+/* Description */
+.benefit-description {
+  width: 100%;
+}
+
+.benefit-description p {
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 400;
+  color: #171717;
+
+  margin: 0 0 22px;
+}
+
+.benefit-description p:last-child {
+  margin-bottom: 0;
+}
+
+/* Tablet Responsive */
+@media (max-width: 992px) {
+  .benefits-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .benefit-card {
+    min-height: 500px;
+  }
+
+  .benefits-heading {
+    font-size: 23px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .benefits-section {
+    padding: 30px 18px;
+  }
+
+  .benefits-heading {
+    font-size: 21px;
+    line-height: 1.4;
+    margin-bottom: 25px;
+  }
+
+  .benefits-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .benefit-card {
+    min-height: auto;
+    padding: 25px 22px;
+  }
+
+  .benefit-icon img {
+    width: 75px;
+    height: 75px;
+  }
+
+  .benefit-card h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+  }
+
+  .benefit-description p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+}

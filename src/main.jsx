@@ -12,6 +12,7 @@ import App from "./App.jsx";
 import TermsAndConditions from "./component/TermsAndConditions/TermsAndConditions.jsx";
 import PrivacyPolicy from "./component/PrivacyPolicy/PrivacyPolicy.jsx";
 import About from "./component/About/About.jsx";
+import VirtualPage from "./component/ServicePage/VirtualPage/VirtualPage.jsx";
 
 const router = createBrowserRouter([
   {
@@ -30,11 +31,15 @@ const router = createBrowserRouter([
       {
         path: "/about",
         element: <About />
-      }
+      },{
+     path: "/virtual-assistant",
+    element: <VirtualPage></VirtualPage>,
+
+  }
 
       
     ]
-  }
+  },
 ]);
 
 createRoot(document.getElementById("root")).render(

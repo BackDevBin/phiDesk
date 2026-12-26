@@ -110,7 +110,7 @@ function Navbar() {
               </div>
 
               <div className="menu-item">
-                <a href="/healthcare">Virtual Assistant</a>
+                <a href="/virtual-assistant">Virtual Assistant</a>
               </div>
             </div>
 
